@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Store - Inventory Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-tile store">STORE</div>
+      <div class="brand-title">
+        <h1>STAREEF HOSPITALITY PVT LTD</h1>
+        <p>GROCERY INVENTORY</p>
+      </div>
+      <div class="brand-tile clarks">CLARKS INN SUITES</div>
+    </div>
+    <div class="topbar-actions">
+      <span class="today-date" id="todayDate"></span>
+      <button class="btn btn-primary" id="addItemBtn">+ Add Item</button>
+      <button class="btn" id="addCategoryBtn">+ Category</button>
+      <button class="btn" id="exportBtn">Export CSV</button>
+      <button class="btn" id="printBtn">Print</button>
+      <button class="btn btn-danger-outline" id="resetBtn">Reset</button>
+    </div>
+  </header>
+
+  <section class="dashboard">
+    <div class="stat-card stat-total">
+      <span class="stat-label">Total Items</span>
+      <span class="stat-value" id="statTotal">0</span>
+    </div>
+    <div class="stat-card stat-low">
+      <span class="stat-label">Low Stock</span>
+      <span class="stat-value" id="statLow">0</span>
+    </div>
+    <div class="stat-card stat-expiring">
+      <span class="stat-label">Expiring Soon</span>
+      <span class="stat-value" id="statExpiring">0</span>
+    </div>
+    <div class="stat-card stat-expired">
+      <span class="stat-label">Expired</span>
+      <span class="stat-value" id="statExpired">0</span>
+    </div>
+    <div class="stat-card stat-mismatch">
+      <span class="stat-label">Mismatch</span>
+      <span class="stat-value" id="statMismatch">0</span>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <input type="text" id="searchInput" placeholder="Search product name..." />
+    <select id="filterAlert">
+      <option value="">All Items</option>
+      <option value="low">Low Stock Only</option>
+      <option value="expiring">Expiring Soon</option>
+      <option value="expired">Expired</option>
+      <option value="mismatch">Mismatch Only</option>
+    </select>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main class="table-wrap">
+    <table class="inv-table" id="invTable">
+      <thead>
+        <tr>
+          <th>NO</th>
+          <th>PRODUCT NAME</th>
+          <th>UOM</th>
+          <th>OPENING STOCK</th>
+          <th>CLOSING STOCK</th>
+          <th>MIN STOCK</th>
+          <th>EXPIRY DATE</th>
+          <th>EXPIRY ALERT</th>
+          <th>STOCK ALERT</th>
+          <th>REAL STOCK</th>
+          <th>NEW ORDER</th>
+          <th>CHECK</th>
+          <th class="no-print">ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody id="invBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      No items in this category. Click <b>+ Add Item</b> to start.
+    </div>
+  </main>
+
+  <!-- Add / Edit Item Modal -->
+  <div class="modal" id="itemModal" hidden>
+    <div class="modal-card">
+      <h2 id="modalTitle">Add Item</h2>
+      <form id="itemForm">
+        <div class="grid">
+          <label>
+            Category
+            <select id="f_category" required></select>
+          </label>
+          <label>
+            Product Name
+            <input type="text" id="f_name" required placeholder="e.g. ARHAR DAL (DRY)" />
+          </label>
+          <label>
+            UOM (kg, ltr, pkts...)
+            <input type="text" id="f_uom" required placeholder="kg" />
+          </label>
+          <label>
+            Opening Stock
+            <input type="number" id="f_opening" min="0" step="any" value="0" required />
+          </label>
+          <label>
+            Closing Stock
+            <input type="number" id="f_closing" min="0" step="any" value="0" required />
+          </label>
+          <label>
+            Minimum Stock
+            <input type="number" id="f_min" min="0" step="any" value="0" required />
+          </label>
+          <label>
+            Expiry Date
+            <input type="date" id="f_expiry" required />
+          </label>
+          <label>
+            Real Stock (Physical Count)
+            <input type="number" id="f_real" min="0" step="any" value="0" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Category Modal -->
+  <div class="modal" id="catModal" hidden>
+    <div class="modal-card small">
+      <h2>Add Category</h2>
+      <form id="catForm">
+        <label>
+          Category Name
+          <input type="text" id="f_catname" required placeholder="e.g. DAIRY PRODUCTS" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="cancelCat">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer no-print">
+    Built for Stareef Hospitality &middot; Data saved locally in your browser
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
